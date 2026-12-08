@@ -323,6 +323,44 @@ footer{padding:40px 0;border-top:1px solid var(--line)}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* MEMBER MUSIC LIBRARY */
+.library-section{background:var(--bg)}
+.library-intro{max-width:720px;color:var(--muted);margin:-14px 0 34px}
+.library-release{border:1px solid var(--line);background:var(--surface);padding:clamp(20px,3vw,30px);margin:18px 0}
+.library-release-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:20px}
+.library-release h3{font:500 clamp(1.7rem,3vw,2.25rem)/1.1 var(--serif);margin:4px 0 0}
+.library-release .release-meta{color:var(--muted);font-size:.78rem;margin:8px 0 0}
+.library-files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.library-file{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;border:1px solid var(--line);background:var(--bg);min-width:0}
+.library-file-name{min-width:0}
+.library-file-name strong{display:block;font-size:.83rem;font-weight:600;overflow-wrap:anywhere}
+.library-file-name small{display:block;color:var(--faint);font: .62rem var(--mono);letter-spacing:.1em;margin-top:5px}
+.library-download{flex:none;border:1px solid var(--line);background:transparent;color:var(--text);padding:9px 12px;font: .65rem var(--mono);letter-spacing:.08em;cursor:pointer;transition:.2s}
+.library-download:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.library-download:disabled{opacity:.55;cursor:not-allowed}
+.library-lock-note{color:var(--muted);font-size:.78rem;margin:20px 0 0}
+.account-button{border:1px solid var(--line);background:transparent;color:var(--text);padding:9px 12px;font: .65rem var(--mono);letter-spacing:.08em;cursor:pointer;white-space:nowrap;transition:.2s}
+.account-button:hover{border-color:var(--accent);color:var(--accent)}
+.auth-overlay{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:18px}
+.auth-overlay.open{display:flex}
+.auth-panel{width:min(100%,460px);background:var(--surface);border:1px solid var(--line);padding:clamp(22px,5vw,38px);position:relative;box-shadow:0 25px 80px rgba(0,0,0,.35)}
+.auth-close{position:absolute;right:16px;top:12px;border:0;background:transparent;color:var(--muted);font-size:1.5rem;cursor:pointer}
+.auth-panel h2{font-size:2.5rem;margin:7px 0 10px}
+.auth-panel>p{color:var(--muted);font-size:.85rem;margin:0 0 22px}
+.auth-tabs{display:flex;gap:8px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.auth-tab{border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);padding:10px 12px;font: .68rem var(--mono);letter-spacing:.1em;cursor:pointer}
+.auth-tab.active{color:var(--accent);border-color:var(--accent)}
+.auth-field{margin:14px 0}
+.auth-field label{display:block;color:var(--muted);font: .62rem var(--mono);letter-spacing:.1em;margin-bottom:7px}
+.auth-field input{width:100%;padding:13px 14px;border:1px solid var(--line);background:var(--bg);color:var(--text);font: .9rem var(--sans);outline:none}
+.auth-field input:focus{border-color:var(--accent)}
+.auth-submit{width:100%;margin-top:8px}
+.auth-message{min-height:24px;margin:14px 0 0!important;color:var(--accent)!important;font-size:.78rem!important}
+.auth-account-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.auth-account-email{font-size:.76rem;color:var(--muted);overflow-wrap:anywhere}
+@media(max-width:680px){.library-files{grid-template-columns:1fr}.library-release-head{display:block}.account-button{padding:8px 9px;font-size:.58rem}.nav-right{gap:7px}}
+
 </style>
 </head>
 
@@ -336,10 +374,12 @@ footer{padding:40px 0;border-top:1px solid var(--line)}
       <nav class="nav-links" id="navLinks">
         <a href="#about">About</a>
         <a href="#music">Music</a>
+        <a href="#library">Library</a>
         <a href="#game">Game</a>
         <a href="#aviation">Aviation</a>
         <a href="#links">Links</a>
       </nav>
+      <button class="account-button" id="accountButton" type="button">LOG IN / SIGN UP</button>
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle colour theme">◐</button>
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
     </div>
@@ -463,12 +503,54 @@ footer{padding:40px 0;border-top:1px solid var(--line)}
 
 <hr class="rule">
 
+<!-- PRIVATE MEMBER MUSIC LIBRARY -->
+<section class="library-section" id="library">
+  <div class="container">
+    <div class="section-heading reveal">
+      <div>
+        <div class="section-number mono">03 / THE MUSIC LIBRARY</div>
+        <h2>Keep a piece<br>of the music.</h2>
+      </div>
+      <p class="section-intro">A private archive of recordings and tabs. Free downloads for signed-in members.</p>
+    </div>
+    <p class="library-intro reveal">Selected recordings, alternate versions and arrangement material from my releases. Create an account or log in to unlock the downloads. Every file is free.</p>
+
+    <div class="library-release reveal">
+      <div class="library-release-head">
+        <div><div class="mono accent">RELEASE / FOUR INTERPRETATIONS</div><h3>Bella Ciao: The Interpretations</h3><p class="release-meta">Audio files · WAV / FLAC</p></div>
+      </div>
+      <div class="library-files">
+        <div class="library-file"><div class="library-file-name"><strong>Bella Ciao Guitar Cover — Lo-fi</strong><small>WAV AUDIO</small></div><button class="library-download" data-file="bella-ciao/Bella Ciao Guitar Cover Lo-fi.wav" data-name="Bella Ciao Guitar Cover Lo-fi.wav">LOCKED ↗</button></div>
+        <div class="library-file"><div class="library-file-name"><strong>Bella Ciao Guitar Cover — Rock</strong><small>WAV AUDIO</small></div><button class="library-download" data-file="bella-ciao/Bella Ciao Guitar Cover rock.wav" data-name="Bella Ciao Guitar Cover rock.wav">LOCKED ↗</button></div>
+        <div class="library-file"><div class="library-file-name"><strong>Bella Ciao — Lush Acoustic Version</strong><small>FLAC AUDIO</small></div><button class="library-download" data-file="bella-ciao/Bella Ciao Lush Acoustic Version By Jishnu Ganguly.flac" data-name="Bella Ciao Lush Acoustic Version By Jishnu Ganguly.flac">LOCKED ↗</button></div>
+        <div class="library-file"><div class="library-file-name"><strong>Bella Ciao — Lush Acoustic Version</strong><small>WAV AUDIO</small></div><button class="library-download" data-file="bella-ciao/Bella Ciao Lush Acoustic Version By Jishnu Ganguly.wav" data-name="Bella Ciao Lush Acoustic Version By Jishnu Ganguly.wav">LOCKED ↗</button></div>
+      </div>
+    </div>
+
+    <div class="library-release reveal">
+      <div class="library-release-head">
+        <div><div class="mono accent">ORIGINAL COMPOSITION / PRIMERA LLAMA</div><h3>Primera Llama</h3><p class="release-meta">Audio files and arrangement tab · WAV / FLAC / PDF</p></div>
+      </div>
+      <div class="library-files">
+        <div class="library-file"><div class="library-file-name"><strong>Primera Llama — Original Version</strong><small>FLAC AUDIO</small></div><button class="library-download" data-file="primera-llama/Primera Llama By Jishnu Ganguly.flac" data-name="Primera Llama By Jishnu Ganguly.flac">LOCKED ↗</button></div>
+        <div class="library-file"><div class="library-file-name"><strong>Primera Llama — Guitar Tab</strong><small>PDF TAB</small></div><button class="library-download" data-file="primera-llama/Primera Llama By Jishnu Gangulywav converted by jukeblocks tab.pdf" data-name="Primera Llama Guitar Tab.pdf">LOCKED ↗</button></div>
+        <div class="library-file"><div class="library-file-name"><strong>Primera Llama — Cinematic Version</strong><small>WAV AUDIO</small></div><button class="library-download" data-file="primera-llama/Primera Llama Cinematic Version.wav" data-name="Primera Llama Cinematic Version.wav">LOCKED ↗</button></div>
+        <div class="library-file"><div class="library-file-name"><strong>Primera Llama — Flamenco House Remix</strong><small>WAV AUDIO</small></div><button class="library-download" data-file="primera-llama/Primera Llama Flamenco House Remix.wav" data-name="Primera Llama Flamenco House Remix.wav">LOCKED ↗</button></div>
+        <div class="library-file"><div class="library-file-name"><strong>Primera Llama — Lo-fi Version</strong><small>WAV AUDIO</small></div><button class="library-download" data-file="primera-llama/Primera Llama Lo-fi.wav" data-name="Primera Llama Lo-fi.wav">LOCKED ↗</button></div>
+      </div>
+    </div>
+    <p class="library-lock-note" id="libraryStatus"> <span class="accent">LOCKED</span> — Log in or create a free account to unlock every download.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
 <!-- GAME -->
 <section class="game-section" id="game">
   <div class="container">
     <div class="section-heading reveal">
       <div>
-        <div class="section-number mono">03 / GAME DEVELOPMENT</div>
+        <div class="section-number mono">04 / GAME DEVELOPMENT</div>
         <h2>A story waiting<br>to be uncovered.</h2>
       </div>
       <p class="section-intro">A first-person narrative investigation and mystery game about family, memory, guilt and the search for truth.</p>
@@ -605,7 +687,7 @@ footer{padding:40px 0;border-top:1px solid var(--line)}
   <div class="container">
     <div class="section-heading reveal">
       <div>
-        <div class="section-number mono">04 / AVIATION</div>
+        <div class="section-number mono">05 / AVIATION</div>
         <h2>Somewhere<br>above the clouds.</h2>
       </div>
       <p class="section-intro">Aircraft, airports, routes and the remarkable systems that connect the world.</p>
@@ -661,7 +743,7 @@ footer{padding:40px 0;border-top:1px solid var(--line)}
   <div class="container">
     <div class="section-heading reveal">
       <div>
-        <div class="section-number mono">05 / ELSEWHERE</div>
+        <div class="section-number mono">06 / ELSEWHERE</div>
         <h2>Find me around.</h2>
       </div>
       <p class="section-intro">Music, projects and occasional glimpses of what I'm working on.</p>
@@ -684,6 +766,25 @@ footer{padding:40px 0;border-top:1px solid var(--line)}
     <a href="#home" class="mono accent">BACK TO TOP ↑</a>
   </div>
 </footer>
+
+
+<!-- ACCOUNT MODAL -->
+<div class="auth-overlay" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="auth-panel">
+    <button class="auth-close" id="authClose" type="button" aria-label="Close">×</button>
+    <div class="mono accent">JISHNU GANGULY / MEMBER ACCESS</div>
+    <h2 id="authTitle">Your music,<br>to keep.</h2>
+    <p>Sign in or create a free account to access the private music library.</p>
+    <div class="auth-tabs"><button class="auth-tab active" id="loginTab" type="button">LOG IN</button><button class="auth-tab" id="signupTab" type="button">SIGN UP</button></div>
+    <form id="authForm">
+      <div class="auth-field"><label for="authEmail">EMAIL ADDRESS</label><input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      <div class="auth-field"><label for="authPassword">PASSWORD</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"></div>
+      <button class="button primary auth-submit" id="authSubmit" type="submit">LOG IN ↗</button>
+    </form>
+    <p class="auth-message" id="authMessage" aria-live="polite"></p>
+  </div>
+</div>
+
 
 <script>
 // THEME
@@ -856,5 +957,145 @@ document.getElementById("searchAirport").addEventListener("click",()=>{
   window.open("https://www.google.com/search?q="+encodeURIComponent(value+" airport"),"_blank","noopener,noreferrer");
 });
 </script>
+
+
+<!-- Supabase authentication and private storage downloads -->
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const SUPABASE_URL = "https://sqeuukrepbmfjdcbwddp.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Dor9VQZmlBe0iAOG_wNfAg_O92QYgXX";
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+const overlay = document.getElementById("authOverlay");
+const accountButton = document.getElementById("accountButton");
+const authClose = document.getElementById("authClose");
+const authForm = document.getElementById("authForm");
+const authEmail = document.getElementById("authEmail");
+const authPassword = document.getElementById("authPassword");
+const authSubmit = document.getElementById("authSubmit");
+const authMessage = document.getElementById("authMessage");
+const loginTab = document.getElementById("loginTab");
+const signupTab = document.getElementById("signupTab");
+const libraryStatus = document.getElementById("libraryStatus");
+let authMode = "login";
+let currentUser = null;
+
+function showAuth(message = "", mode = "login") {
+  setAuthMode(mode);
+  authMessage.textContent = message;
+  overlay.classList.add("open");
+  document.body.style.overflow = "hidden";
+  setTimeout(() => authEmail.focus(), 40);
+}
+function closeAuth() {
+  overlay.classList.remove("open");
+  document.body.style.overflow = "";
+}
+function setAuthMode(mode) {
+  authMode = mode;
+  const signingUp = mode === "signup";
+  loginTab.classList.toggle("active", !signingUp);
+  signupTab.classList.toggle("active", signingUp);
+  authSubmit.textContent = signingUp ? "CREATE FREE ACCOUNT ↗" : "LOG IN ↗";
+  authPassword.autocomplete = signingUp ? "new-password" : "current-password";
+  authMessage.textContent = "";
+}
+function renderAuth(user) {
+  currentUser = user || null;
+  const signedIn = Boolean(currentUser);
+  accountButton.textContent = signedIn ? "LOG OUT" : "LOG IN / SIGN UP";
+  document.querySelectorAll(".library-download").forEach(button => {
+    button.disabled = !signedIn;
+    button.textContent = signedIn ? "DOWNLOAD ↓" : "LOCKED ↗";
+    button.setAttribute("aria-label", signedIn ? `Download ${button.dataset.name}` : "Log in to unlock downloads");
+  });
+  libraryStatus.innerHTML = signedIn
+    ? `<span class="accent">UNLOCKED</span> — Signed in as ${escapeHTML(currentUser.email || "member")}. All downloads are free.`
+    : `<span class="accent">LOCKED</span> — Log in or create a free account to unlock every download.`;
+}
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+}
+
+accountButton.addEventListener("click", async () => {
+  if (currentUser) {
+    const { error } = await supabase.auth.signOut();
+    if (error) alert(error.message);
+    else renderAuth(null);
+  } else {
+    showAuth();
+  }
+});
+authClose.addEventListener("click", closeAuth);
+overlay.addEventListener("click", event => { if (event.target === overlay) closeAuth(); });
+document.addEventListener("keydown", event => { if (event.key === "Escape") closeAuth(); });
+loginTab.addEventListener("click", () => setAuthMode("login"));
+signupTab.addEventListener("click", () => setAuthMode("signup"));
+
+authForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  authSubmit.disabled = true;
+  authMessage.textContent = authMode === "signup" ? "Creating your account…" : "Signing you in…";
+  const email = authEmail.value.trim();
+  const password = authPassword.value;
+  try {
+    if (authMode === "signup") {
+      const { data, error } = await supabase.auth.signUp({
+        email, password,
+        options: { emailRedirectTo: window.location.origin + window.location.pathname }
+      });
+      if (error) throw error;
+      if (data.session) {
+        renderAuth(data.user);
+        closeAuth();
+      } else {
+        authMessage.textContent = "Account created. Check your inbox and verify your email, then return here and log in.";
+      }
+    } else {
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      renderAuth(data.user);
+      closeAuth();
+    }
+  } catch (error) {
+    authMessage.textContent = error.message || "Something went wrong. Please try again.";
+  } finally {
+    authSubmit.disabled = false;
+  }
+});
+
+document.querySelectorAll(".library-download").forEach(button => {
+  button.addEventListener("click", async () => {
+    if (!currentUser) { showAuth("Log in or create a free account to unlock this download."); return; }
+    const originalText = button.textContent;
+    button.disabled = true;
+    button.textContent = "PREPARING…";
+    try {
+      const { data, error } = await supabase.storage.from("music-downloads").createSignedUrl(
+        button.dataset.file, 120, { download: button.dataset.name }
+      );
+      if (error) throw error;
+      const link = document.createElement("a");
+      link.href = data.signedUrl;
+      link.download = button.dataset.name;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      button.textContent = "DOWNLOADED ✓";
+      setTimeout(() => { button.textContent = "DOWNLOAD ↓"; button.disabled = false; }, 1800);
+    } catch (error) {
+      alert("Could not prepare this download: " + (error.message || "Please try again."));
+      button.textContent = originalText;
+      button.disabled = false;
+    }
+  });
+});
+
+const { data: { session } } = await supabase.auth.getSession();
+renderAuth(session?.user || null);
+supabase.auth.onAuthStateChange((_event, session) => renderAuth(session?.user || null));
+</script>
+
 </body>
 </html>
